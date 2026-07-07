@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 6.2: Product Filter</title>
+</head>
+<body>
+    <h2>กรองหมวดหมู่สินค้า</h2>
+    <select id="categorySelect" onchange="filterProducts()">
+        <option value="ทั้งหมด">ทั้งหมด</option>
+        <option value="เสื้อผ้า">เสื้อผ้า</option>
+        <option value="อุปกรณ์">อุปกรณ์</option>
+    </select>
+    <ul id="productList"></ul>
+
+    <script>
+        const products = [
+            { name: "เสื้อเชิ้ตลายสก็อต", cat: "เสื้อผ้า", price: 290 },
+            { name: "กางเกงสแล็ค", cat: "เสื้อผ้า", price: 450 },
+            { name: "สายชาร์จ Type-C", cat: "อุปกรณ์", price: 120 },
+            { name: "เมาส์ไร้สาย", cat: "อุปกรณ์", price: 350 }
+        ];
+
+        function filterProducts() {
+            let selected = document.getElementById("categorySelect").value;
+            let filtered = selected === "ทั้งหมด" ? products : products.filter(p => p.cat === selected);
+
+            let html = "";
+            filtered.forEach(p => {
+                html += `<li>[${p.cat}] ${p.name} - ราคา ${p.price} บาท</li>`;
+            });
+            document.getElementById("productList").innerHTML = html;
+        }
+        window.onload = filterProducts;
+    </script>
+</body>
+</html>

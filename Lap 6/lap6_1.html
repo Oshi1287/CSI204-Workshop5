@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 6.1: Converter System</title>
+</head>
+<body>
+    <h2>ระบบแปลงหน่วยการวัด (Switch-Case)</h2>
+    <input type="number" id="inputValue" placeholder="กรอกตัวเลขที่ต้องการแปลง" value="1">
+    <select id="convertType">
+        <option value="kgToLb">กิโลกรัม เป็น ปอนด์ (kg to lbs)</option>
+        <option value="cToF">เซลเซียส เป็น ฟาเรนไฮต์ (C to F)</option>
+        <option value="kmToMile">กิโลเมตร เป็น ไมล์ (km to miles)</option>
+    </select>
+    <button onclick="runConverter()">คำนวณแปลงหน่วย</button>
+    <h3 id="convertResult"></h3>
+
+    <script>
+        function runConverter() {
+            let val = parseFloat(document.getElementById("inputValue").value);
+            let type = document.getElementById("convertType").value;
+            let result = 0;
+            let unitText = "";
+
+            switch(type) {
+                case "kgToLb":
+                    result = val * 2.20462;
+                    unitText = "ปอนด์";
+                    break;
+                case "cToF":
+                    result = (val * 9/5) + 32;
+                    unitText = "ฟาเรนไฮต์";
+                    break;
+                case "kmToMile":
+                    result = val * 0.621371;
+                    unitText = "ไมล์";
+                    break;
+                default:
+                    alert("ไม่ได้ระบุรูปแบบการเลือก");
+            }
+            document.getElementById("convertResult").innerText = `ผลการแปลง: ${result.toFixed(2)} ${unitText}`;
+        }
+    </script>
+</body>
+</html>

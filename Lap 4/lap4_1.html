@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 4.1: LocalStorage Theme Settings</title>
+    <style>
+        body.light { background-color: #ffffff; color: #000000; }
+        body.dark { background-color: #222222; color: #ffffff; }
+        padder { padding: 20px; }
+    </style>
+</head>
+<body id="bodyPage" class="light">
+    <h2>ตั้งค่าโปรไฟล์และ Theme (LocalStorage)</h2>
+    <input type="text" id="username" placeholder="กรอกชื่อของคุณ">
+    <button onclick="saveProfile()">บันทึก</button>
+    <button onclick="toggleTheme()">เปลี่ยน Theme</button>
+    
+    <p id="welcomeMsg"></p>
+
+    <script>
+        function saveProfile() {
+            let name = document.getElementById("username").value;
+            localStorage.setItem("profileName", name);
+            loadSettings();
+        }
+
+        function toggleTheme() {
+            let currentTheme = localStorage.getItem("theme") === "dark" ? "light" : "dark";
+            localStorage.setItem("theme", currentTheme);
+            applyTheme(currentTheme);
+        }
+
+        function applyTheme(theme) {
+            document.getElementById("bodyPage").className = theme;
+        }
+
+        function loadSettings() {
+            let name = localStorage.getItem("profileName") || "ผู้เยี่ยมชม";
+            let theme = localStorage.getItem("theme") || "light";
+            document.getElementById("welcomeMsg").innerText = `สวัสดีคุณ: ${name} (Theme ปัจจุบัน: ${theme})`;
+            applyTheme(theme);
+        }
+
+        window.onload = loadSettings;
+    </script>
+</body>
+</html>

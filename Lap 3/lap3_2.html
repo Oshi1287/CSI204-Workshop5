@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 3.2: สินเชื่อรถยนต์</title>
+</head>
+<body>
+    <h2>คำนวณค่างวดรถยนต์ (Flat Rate อัตราคงที่ปกติ)</h2>
+    <label>ราคารถ (บาท): </label><input type="number" id="carPrice" value="800000"><br><br>
+    <label>เงินดาวน์ (บาท): </label><input type="number" id="downPayment" value="160000"><br><br>
+    <label>อัตราดอกเบี้ยต่อปี (%): </label><input type="number" id="interestRate" value="2.5" step="0.1"><br><br>
+    <label>ระยะเวลา (เดือน เช่น 48, 60, 72, 84): </label><input type="number" id="months" value="60"><br><br>
+    <button onclick="calculateCarLoan()">คำนวณ</button>
+
+    <div id="result" style="margin-top:20px;"></div>
+
+    <script>
+        function calculateCarLoan() {
+            let price = parseFloat(document.getElementById("carPrice").value);
+            let down = parseFloat(document.getElementById("downPayment").value);
+            let rate = parseFloat(document.getElementById("interestRate").value);
+            let months = parseInt(document.getElementById("months").value);
+
+            let netLoan = price - down; 
+            let totalInterest = netLoan * (rate / 100) * (months / 12); // ดอกเบี้ยรวมทั้งหมด
+            let totalDebt = netLoan + totalInterest;
+            let monthlyPayment = totalDebt / months;
+
+            document.getElementById("result").innerHTML = `
+                <h3>สรุปยอดผ่อนรถยนต์</h3>
+                <p>ยอดจัดสินเชื่อ: ${netLoan.toLocaleString()} บาท</p>
+                <p>ดอกเบี้ยทั้งหมด: ${totalInterest.toLocaleString()} บาท</p>
+                <p>ค่างวดผ่อนต่อเดือน: <strong>${monthlyPayment.toFixed(2)} บาท/เดือน</strong></p>
+            `;
+        }
+    </script>
+</body>
+</html>

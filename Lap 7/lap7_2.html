@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 7.2: JSON Import/Export</title>
+</head>
+<body>
+    <h2>ส่งออกและนำเข้าข้อมูลสินค้าผ่าน JSON Format</h2>
+    <button onclick="exportJSON()">1. Export Object เป็น JSON String</button><br><br>
+    <textarea id="jsonArea" rows="5" cols="50"></textarea><br><br>
+    <button onclick="importJSON()">2. Import แปลงจาก JSON พ่นออกจอ</button>
+    <div id="parsedOutput"></div>
+
+    <script>
+        const sampleObject = { shopName: "SPU Shop", status: "Active", itemsCount: 2 };
+
+        function exportJSON() {
+            // แปลง Object เป็น String
+            let jsonString = JSON.stringify(sampleObject, null, 2);
+            document.getElementById("jsonArea").value = jsonString;
+        }
+
+        function importJSON() {
+            let str = document.getElementById("jsonArea").value;
+            try {
+                // แปลง String กลับเป็น Object
+                let obj = JSON.parse(str);
+                document.getElementById("parsedOutput").innerHTML = `<p>ถอดรหัสสำเร็จ! ยินดีต้อนรับร้าน: <strong>${obj.shopName}</strong></p>`;
+            } catch(e) {
+                alert("รูปแบบ JSON ไม่ถูกต้องไม่สามารถแยกแยะวิเคราะห์ได้");
+            }
+        }
+    </script>
+</body>
+</html>

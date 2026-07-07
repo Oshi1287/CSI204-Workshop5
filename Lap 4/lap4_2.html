@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 4.2: SessionStorage Cart</title>
+</head>
+<body>
+    <h2>เลือกซื้อสินค้า (เซสชันจะหายไปเมื่อปิดแท็บบราวเซอร์)</h2>
+    <button onclick="addToCart('เสื้อยืดคู่ใจ', 250)">ซื้อเสื้อยืด (250 บาท)</button>
+    <button onclick="addToCart('กางเกงยีนส์', 790)">ซื้อกางเกงยีนส์ (790 บาท)</button>
+    <button onclick="addToCart('รองเท้ารันนิ่ง', 1290)">ซื้อรองเท้ารันนิ่ง (1290 บาท)</button>
+    <button onclick="addToCart('หมวก', 199)">ซื้อมหมวก (199 บาท)</button>
+    <button onclick="addToCart('กระเป๋าเดินทาง', 1590)">ซื้อตามกระเป๋าเดินทาง (1590 บาท)</button>
+
+    <h3>ตะกร้าสินค้าชั่วคราวของคุณ</h3>
+    <ul id="cartItems"></ul>
+    <p><strong>ราคารวมสุทธิ: <span id="totalPrice">0</span> บาท</strong></p>
+
+    <script>
+        function addToCart(pName, pPrice) {
+            let cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+            cart.push({ name: pName, price: pPrice });
+            sessionStorage.setItem("cart", JSON.stringify(cart));
+            displayCart();
+        }
+
+        function removeFromCart(index) {
+            let cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+            cart.splice(index, 1);
+            sessionStorage.setItem("cart", JSON.stringify(cart));
+            displayCart();
+        }
+
+        function displayCart() {
+            let cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+            let html = "";
+            let total = 0;
+            cart.forEach((item, index) => {
+                html += `<li>${item.name} - ${item.price} บาท <button onclick="removeFromCart(${index})">ลบ</button></li>`;
+                total += item.price;
+            });
+            document.getElementById("cartItems").innerHTML = html;
+            document.getElementById("totalPrice").innerText = total;
+        }
+        window.onload = displayCart;
+    </script>
+</body>
+</html>

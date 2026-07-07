@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 3.3: คำนวณค่าไฟฟ้า</title>
+</head>
+<body>
+    <h2>คำนวณค่าไฟฟ้าแบบอัตราก้าวหน้า</h2>
+    <label>เลขจดหน่วยครั้งก่อน: </label><input type="number" id="prevUnit" value="1200"><br><br>
+    <label>เลขจดหน่วยครั้งนี้: </label><input type="number" id="currentUnit" value="1550"><br><br>
+    <button onclick="calculateElectricity()">คำนวณค่าไฟ</button>
+
+    <div id="result" style="margin-top:20px;"></div>
+
+    <script>
+        function calculateElectricity() {
+            let prev = parseFloat(document.getElementById("prevUnit").value);
+            let current = parseFloat(document.getElementById("currentUnit").value);
+            let units = current - prev;
+
+            if (units < 0) { alert("หน่วยครั้งนี้ต้องมากกว่าครั้งก่อน"); return; }
+
+            let energyCost = 0;
+            let tempUnits = units;
+
+            // อัตราก้าวหน้าจำลอง (0-150 หน่วยละ 3.25, 151-400 หน่วยละ 4.22, 401+ หน่วยละ 4.42)
+            if (tempUnits > 400) {
+                energyCost += (tempUnits - 400) * 4.42;
+                tempUnits = 400;
+            }
+            if (tempUnits > 150) {
+                energyCost += (tempUnits - 150) * 4.22;
+                tempUnits = 150;
+            }
+            energyCost += tempUnits * 3.25;
+
+            let ftRate = 0.40; // สมมติค่า Ft 0.40 บาทต่อหน่วย
+            let ftCost = units * ftRate;
+            let serviceFee = 38.22; // ค่าบริการรายเดือนคงที่
+            let beforeVat = energyCost + ftCost + serviceFee;
+            let vat = beforeVat * 0.07;
+            let total = beforeVat + vat;
+
+            document.getElementById("result").innerHTML = `
+                <h3>สรุปค่าไฟฟ้า</h3>
+                <p>จำนวนหน่วยที่ใช้: ${units} หน่วย</p>
+                <p>ค่าพลังงานไฟฟ้า: ${energyCost.toFixed(2)} บาท</p>
+                <p>ค่า Ft (${ftRate} บาท/หน่วย): ${ftCost.toFixed(2)} บาท</p>
+                <p>ภาษีมูลค่าเพิ่ม VAT 7%: ${vat.toFixed(2)} บาท</p>
+                <p><strong>รวมเงินทั้งสิ้นที่ต้องชำระ: ${total.toFixed(2)} บาท</strong></p>
+            `;
+        }
+    </script>
+</body>
+</html>

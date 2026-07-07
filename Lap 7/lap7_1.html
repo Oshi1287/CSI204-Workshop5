@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 7.1: Student Analytics</title>
+</head>
+<body>
+    <h2>แดชบอร์ดจัดการข้อมูลผลการเรียนนักเรียน</h2>
+
+    <div style="margin-bottom: 15px;">
+        <label for="scoreInput">กรอกคะแนน:</label>
+        <input type="number" id="scoreInput" min="0" max="100" oninput="checkGrade()">
+        <button onclick="checkGrade()">ตรวจเกรด</button>
+    </div>
+
+    <div id="gradeResult" style="margin-bottom: 20px; font-weight: bold;"></div>
+
+    <div id="studentTable"></div>
+    <div id="analytics" style="margin-top:20px; font-weight:bold;"></div>
+
+    <script>
+        const students = [
+            { id: 101, name: "สมชาย", score: 85, grade: "A" },
+            { id: 102, name: "สมหญิง", score: 55, grade: "D" },
+            { id: 103, name: "วิชัย", score: 92, grade: "A" },
+            { id: 104, name: "ปรียา", score: 74, grade: "B" }
+        ];
+
+        function getGrade(score) {
+            if (score >= 80) return "A";
+            if (score >= 70) return "B";
+            if (score >= 60) return "C";
+            if (score >= 50) return "D";
+            return "F";
+        }
+
+        function checkGrade() {
+            const score = parseFloat(document.getElementById("scoreInput").value);
+            if (isNaN(score)) {
+                document.getElementById("gradeResult").innerHTML = "กรุณากรอกคะแนนก่อน";
+                return;
+            }
+
+            const grade = getGrade(score);
+            document.getElementById("gradeResult").innerHTML = `คะแนน ${score} ได้เกรด ${grade}`;
+        }
+
+        // 3) แสดงข้อมูลโครงสร้างด้วย map() และสร้างตาราง HTML
+        let tableRows = students.map(s => `<tr><td>${s.id}</td><td>${s.name}</td><td>${s.score}</td><td>${s.grade}</td></tr>`).join("");
+        let tableHtml = `<table border="1"><tr><th>ID</th><th>ชื่อ</th><th>คะแนน</th><th>เกรด</th></tr>${tableRows}</table>`;
+        document.getElementById("studentTable").innerHTML = tableHtml;
+
+        // 4) คำนวณค่าเฉลี่ยผ่าน reduce() และหาคนที่ได้เกรด A ด้วย filter()
+        let totalScore = students.reduce((sum, s) => sum + s.score, 0);
+        let average = totalScore / students.length;
+        let gradeAStudents = students.filter(s => s.grade === "A").map(s => s.name);
+
+        document.getElementById("analytics").innerHTML = `
+            <p>คะแนนเฉลี่ยรวมในห้องเรียน: ${average.toFixed(2)} คะแนน</p>
+            <p>นักเรียนที่ยอดเยี่ยมได้เกรด A ได้แก่: ${gradeAStudents.join(", ")}</p>
+        `;
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 5: Shopping Cart & Shipping Calculator</title>
+</head>
+<body>
+    <h2>รายการสินค้า</h2>
+    <input type="checkbox" name="prod" value="300" onclick="calculateSummary()"> เมาส์เกมมิ่ง (300 บาท)<br>
+    <input type="checkbox" name="prod" value="600" onclick="calculateSummary()"> คีย์บอร์ดกลไก (600 บาท)<br>
+    <input type="checkbox" name="prod" value="400" onclick="calculateSummary()"> หูฟังครอบหู (400 บาท)<br>
+    <input type="checkbox" name="prod" value="850" onclick="calculateSummary()"> สมาร์ทโฟน (850 บาท)<br>
+    <input type="checkbox" name="prod" value="1500" onclick="calculateSummary()"> แล็ปท็อป (1500 บาท)<br><br>
+
+    <label>เลือกรูปแบบการจัดส่ง: </label>
+    <select id="shipping" onchange="calculateSummary()">
+        <option value="50">EMS (50 บาท)</option>
+        <option value="30">ลงทะเบียน (30 บาท)</option>
+        <option value="15">ธรรมดา (15 บาท)</option>
+    </select>
+
+    <div id="invoice" style="margin-top:20px; border: 1px solid #000; padding:15px; width:300px;"></div>
+
+    <script>
+        function calculateSummary() {
+            let checkboxes = document.getElementsByName("prod");
+            let subtotal = 0;
+
+            checkboxes.forEach(cb => {
+                if(cb.checked) { subtotal += parseFloat(cb.value); }
+            });
+
+            // คิดส่วนลดเงื่อนไข (Lab 5.1)
+            let discount = 0;
+            let discountPercent = 0;
+            if (subtotal > 1000) {
+                discountPercent = 15;
+                discount = subtotal * 0.15;
+            }
+            else if (subtotal > 500) {
+                discountPercent = 10;
+                discount = subtotal * 0.10;
+            }
+
+            // คิดค่าส่งเงื่อนไขพิเศษ ซื้อครบ 500 ส่งฟรี (Lab 5.2)
+            let shipCost = parseFloat(document.getElementById("shipping").value);
+            if (subtotal >= 500) { shipCost = 0; }
+
+            let total = (subtotal - discount) + shipCost;
+
+            document.getElementById("invoice").innerHTML = `
+                <h4>สรุปรายการสั่งซื้อ</h4>
+                <p>ราคาสินค้ารวม: ${subtotal} บาท</p>
+                <p>ส่วนลดที่ได้รับ: -${discount.toFixed(2)} บาท (${discountPercent}%)</p>
+                <p>ค่าจัดส่ง: ${shipCost} บาท</p>
+                <hr>
+                <p><strong>ยอดสุทธิสุทธิ: ${total.toFixed(2)} บาท</strong></p>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 8: Loop Table Invoice</title>
+    <style>table { width: 80%; border-collapse: collapse; } th, td { border:1px solid #333; padding:8px; text-align:center; }</style>
+</head>
+<body>
+    <h2>ใบเสร็จสรุปรายงานการซื้อขายประจำรอบบิล</h2>
+    <table id="billingTable">
+        <thead>
+            <tr><th>ที่</th><th>ชื่อสินค้า</th><th>ราคาต่อหน่วย</th><th>จำนวน</th><th>รวมเงินย่อย</th></tr>
+        </thead>
+        <tbody id="itemsBody"></tbody>
+    </table>
+    <div id="billSummary" style="margin-top:20px;"></div>
+
+    <script>
+        // เงื่อนไขเพิ่มเติม: สร้าง Array สินค้าอย่างน้อย 5 รายการ
+        const invoiceItems = [
+            { name: "เก้าอี้เกมมิ่งไร้ขอบ", price: 4500, qty: 1 },
+            { name: "หน้าจอโค้ง UltraWide", price: 8500, qty: 1 },
+            { name: "แผ่นรองเมาส์ขนาดใหญ่", price: 350, qty: 2 },
+            { name: "โคมไฟตั้งโต๊ะถนอมสายตา", price: 490, qty: 1 },
+            { name: "สายต่อพ่วง USB Hub", price: 290, qty: 2 }
+        ];
+
+        let htmlRows = "";
+        let rawSubtotal = 0;
+
+        // ตัวอย่างการใช้ For Loop วาดตารางตามเงื่อนไขใบงาน
+        for (let i = 0; i < invoiceItems.length; i++) {
+            let item = invoiceItems[i];
+            let lineTotal = item.price * item.qty;
+            rawSubtotal += lineTotal;
+            htmlRows += `<tr><td>${i+1}</td><td>${item.name}</td><td>${item.price}</td><td>${item.qty}</td><td>${lineTotal}</td></tr>`;
+        }
+        document.getElementById("itemsBody").innerHTML = htmlRows;
+
+        // คำนวณส่วนลดขั้นบันได (Lab 8.2)
+        let discount = 0;
+        if (rawSubtotal >= 10000) { discount = rawSubtotal * 0.10; }
+        else if (rawSubtotal >= 5000) { discount = rawSubtotal * 0.05; }
+
+        let afterDiscount = rawSubtotal - discount;
+        let vat = afterDiscount * 0.07;
+        let grandTotal = afterDiscount + vat;
+
+        document.getElementById("billSummary").innerHTML = `
+            <p>ยอดรวมรวมก่อนหักส่วนลด: ${rawSubtotal.toLocaleString()} บาท</p>
+            <p>ส่วนลดที่ได้รับตามเกณฑ์เงื่อนไข: -${discount.toLocaleString()} บาท</p>
+            <p>ภาษีมูลค่าเพิ่ม VAT 7%: ${vat.toFixed(2)} บาท</p>
+            <h3><strong>ยอดสุทธิชำระจริงทั้งหมด: ${grandTotal.toLocaleString()} บาท</strong></h3>
+        `;
+    </script>
+</body>
+</html>
